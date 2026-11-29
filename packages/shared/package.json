@@ -1,0 +1,16 @@
+{
+  "name": "@ros/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "مجال نقي مشترك بين الخادم والواجهة: المال، والتسعير، وحالة الطلب، ومخططات zod",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --coverage"
+  }
+}

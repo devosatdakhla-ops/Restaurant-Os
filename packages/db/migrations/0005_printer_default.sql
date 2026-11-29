@@ -1,0 +1,2 @@
+ALTER TABLE "printers" ADD COLUMN "is_default" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "printers_branch_active_default" ON "printers" USING btree ("branch_id","purpose") WHERE "printers"."is_default" and "printers"."archived_at" is null;

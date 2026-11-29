@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+*.log
+node_modules/
+apps/*/dist/
+apps/*/data/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo

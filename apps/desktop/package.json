@@ -1,0 +1,93 @@
+{
+  "name": "@ros/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "description": "Restaurant OS desktop application",
+  "author": "Restaurant OS",
+  "scripts": {
+    "dev": "electron .",
+    "runtime:install": "npm install --prefix runtime --omit=dev",
+    "build": "npm run build --prefix ../api && npm run build:offline --prefix ../web",
+    "dist": "npm run runtime:install && npm run build && electron-builder --mac --win --linux",
+    "dist:arm64": "npm run runtime:install && npm run build && electron-builder --mac --arm64",
+    "dist:x64": "npm run runtime:install && npm run build && electron-builder --mac --x64",
+    "dist:win": "npm run runtime:install && npm run build && electron-builder --win",
+    "dist:linux": "npm run runtime:install && npm run build && electron-builder --linux",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "39.8.10",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.restaurantos.desktop",
+    "productName": "Restaurant OS",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../../apps/api/dist",
+        "to": "api"
+      },
+      {
+        "from": "../../apps/web/dist",
+        "to": "web"
+      },
+      {
+        "from": "runtime/node_modules",
+        "to": "node_modules"
+      }
+    ],
+    "asarUnpack": [
+      "**/*.node",
+      "**/*.wasm",
+      "**/*.data"
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Restaurant OS",
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "category": "Office",
+      "target": [
+        "deb",
+        "AppImage"
+      ]
+    }
+  }
+}

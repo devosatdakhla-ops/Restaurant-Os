@@ -1,0 +1,13 @@
+{
+  "//": "Typechecks the files that live at the repository root.",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowJs": true
+  },
+  "include": [
+    "vitest.config.ts",
+    "eslint-rules/**/*.ts",
+    "eslint-rules/**/*.js"
+  ]
+}

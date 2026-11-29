@@ -1,0 +1,31 @@
+{
+  "name": "@ros/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "مخطط Drizzle وهجراته ومصنع الاتصال: PGlite داخل الفرع وPostgreSQL في السحابة",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/cli/migrate.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.0",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1",
+    "@ros/shared": "*",
+    "uuid": "14.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.15"
+  }
+}

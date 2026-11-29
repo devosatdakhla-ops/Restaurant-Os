@@ -1,0 +1,42 @@
+{
+  "name": "@ros/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "واجهة React: لوحة التحكم والكاشير والمطبخ وشاشة النداء",
+  "type": "module",
+  "scripts": {
+    "predev": "node ../../tools/restore-fonts.mjs",
+    "prebuild": "node ../../tools/restore-fonts.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "build:offline": "vite build --mode offline",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@ros/shared": "*",
+    "@ros/ui": "*",
+    "@tanstack/react-query": "5.108.4",
+    "i18next": "27.2.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "18.0.3",
+    "react-router": "8.5.3",
+    "socket.io-client": "4.8.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "happy-dom": "21.0.4",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.0"
+  }
+}

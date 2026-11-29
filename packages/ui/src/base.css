@@ -1,0 +1,31 @@
+/*
+ * Element-level defaults that sit on top of the reset. Nothing here sets a
+ * direction: layout is written with logical properties only (start/end,
+ * inline-start/inline-end), so every screen mirrors when the language changes.
+ */
+
+html {
+  background-color: var(--surface);
+  color: var(--fg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+/* Keyboard users get a clearly visible focus ring. Pointer users never see it. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

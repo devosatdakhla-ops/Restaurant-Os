@@ -1,0 +1,29 @@
+# سحابة Restaurant OS — خادم PostgreSQL المحلي للتطوير (M4-1)
+#
+#   docker compose up -d postgres     → يشغّل الخادم على 5432
+#   npm run dev:cloud                 → يشغّل رمز السحابة عليه
+#
+# الإنتاج يعرّف نفس الخدمة على مزود السحابة المختار، مع نسخٍ احتياطية
+# مدارة (دليل النشر في docs/deployment.md). كلمات السر هنا للتطوير
+# المحلي فقط، ولا تُستعمل في بيئة حقيقية.
+services:
+  postgres:
+    image: postgres:19-alpine
+    container_name: ros-postgres
+    environment:
+      POSTGRES_USER: ros
+      POSTGRES_PASSWORD: ros
+      POSTGRES_DB: ros
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ros -d ros']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

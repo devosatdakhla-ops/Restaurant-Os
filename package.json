@@ -1,0 +1,64 @@
+{
+  "name": "restaurant-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "نظام إدارة مطاعم يعمل بخادم واحد داخل المطعم على PostgreSQL",
+  "type": "module",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --workspace apps/api --if-present",
+    "dev:web": "npm run dev --workspace apps/web --if-present",
+    "dev:desktop": "npm run dev --workspace apps/desktop",
+    "build": "npm run build --workspaces --if-present",
+    "dist:desktop": "npm run dist --workspace apps/desktop",
+    "dist:desktop:x64": "npm run dist:x64 --workspace apps/desktop",
+    "dist:desktop:arm64": "npm run dist:arm64 --workspace apps/desktop",
+    "db:generate": "npm run db:generate --workspace @ros/db --",
+    "db:migrate": "npm run db:migrate --workspace @ros/db",
+    "seed": "npm run seed --workspace apps/api",
+    "typecheck": "tsc --noEmit -p tsconfig.root.json && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --maxWorkers=2 && npm test --workspace apps/desktop",
+    "test:pg": "node tools/pg/test-on-postgres.mjs",
+    "test:smoke": "npm run build && node tools/smoke/api.mjs",
+    "load": "npm run build && node tools/load/run.mjs",
+    "load:branch": "node tools/load/branch.mjs",
+    "test:e2e": "npm run build && npm run test:e2e --workspace apps/web",
+    "test:watch": "vitest",
+    "start:branch": "node apps/api/dist/main.js",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "concurrently": "10.0.7",
+    "embedded-postgres": "19.0.0-beta.20",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-simple-import-sort": "14.0.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  },
+  "allowScripts": {
+    "electron@39.8.10": true,
+    "@embedded-postgres/linux-x64@19.0.0-beta.20": true,
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "@embedded-postgres/darwin-x64@19.0.0-beta.20": true,
+    "fsevents@2.3.3": true
+  }
+}

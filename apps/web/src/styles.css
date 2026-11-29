@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@import '@ros/ui/fonts.css';
+@import '@ros/ui/tokens.css';
+@import '@ros/ui/base.css';
+
+/* Tailwind scans this app by itself. The shared components live in another package. */
+@source '../../../packages/ui/src';
