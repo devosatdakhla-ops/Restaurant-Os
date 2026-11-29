@@ -34,6 +34,9 @@ export const ROLE_PINS: Record<Exclude<RoleKey, 'owner'>, string> = {
   kitchen: '4567',
   branch_manager: '2345',
   global_manager: '3456',
+  waiter: '5678',
+  stockkeeper: '6789',
+  accountant: '7890',
 };
 export const CASHIER_PIN = ROLE_PINS.cashier;
 
@@ -55,6 +58,9 @@ const NAMES: Record<RoleKey, string> = {
   branch_manager: 'رشيد مدير الفرع',
   cashier: 'هدى الكاشير',
   kitchen: 'كمال المطبخ',
+  waiter: 'سامر النادل',
+  stockkeeper: 'سناء أمين المخزن',
+  accountant: 'نادية المحاسبة',
 };
 
 export async function seedAuthFixtures(db: Db): Promise<AuthFixtures> {

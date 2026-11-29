@@ -83,12 +83,17 @@ export const cartSchema = z
     lines: z.array(cartLineSchema).min(1).max(50),
     orderType: orderTypeSchema,
     tableNumber: z.string().trim().min(1).max(20).optional(),
+    tableId: uuidSchema.optional(),
     delivery: cartDeliverySchema.optional(),
     discount: cartDiscountSchema.optional(),
   })
   .strict()
   .superRefine((cart, ctx) => {
-    if (cart.orderType === 'dine_in' && cart.tableNumber === undefined) {
+    if (
+      cart.orderType === 'dine_in' &&
+      cart.tableNumber === undefined &&
+      cart.tableId === undefined
+    ) {
       ctx.addIssue({
         code: 'custom',
         path: ['tableNumber'],
@@ -100,6 +105,13 @@ export const cartSchema = z
         code: 'custom',
         path: ['tableNumber'],
         message: 'A table number belongs to a dine-in order',
+      });
+    }
+    if (cart.orderType !== 'dine_in' && cart.tableId !== undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['tableId'],
+        message: 'A table id belongs to a dine-in order',
       });
     }
     if (cart.orderType === 'delivery' && cart.delivery === undefined) {

@@ -171,7 +171,7 @@ describe('authentication and sessions', () => {
       .expect(401);
     const second = await api(app)
       .post(PIN_URL)
-      .send({ pin: '5678' })
+      .send({ pin: '0000' })
       .expect(401);
 
     // One code, one message, no details: a wrong PIN names no account (P5).

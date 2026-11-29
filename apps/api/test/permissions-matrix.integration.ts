@@ -58,7 +58,7 @@ describe('the permission matrix on real routes', () => {
     return String(raw);
   }
 
-  it('gives a new tenant the five roles with the permissions of plan §5.4', async () => {
+  it('gives a new tenant all built-in roles with their permission keys', async () => {
     const rows = await db
       .select({ key: roles.key, permission: rolePermissions.permission })
       .from(rolePermissions)
@@ -125,7 +125,7 @@ describe('the permission matrix on real routes', () => {
       .expect(200);
   });
 
-  it('keeps sync.manage the owner alone: the global manager answers 403', async () => {
+  it('keeps waiter.serve unavailable to the global manager', async () => {
     const cookie = await signInAs('global_manager');
     await api(app)
       .get('/api/v1/probe/sync-manage')

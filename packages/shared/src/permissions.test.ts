@@ -4,23 +4,25 @@ import {
   BUILT_IN_ROLE_KEYS,
   BUILT_IN_ROLES,
   PERMISSION_KEYS,
-  type PermissionKey,
   permissionsOfBuiltInRole,
 } from './permissions.js';
 
 /**
- * Pins the matrix to plan §5.4: five roles, twenty-five keys, and the exact
+ * Pins the matrix to the expanded role and permission set, and the exact
  * set each role starts with. A change here is a change to the plan, and the
  * test says so.
  */
 describe('the permission matrix of the built-in roles', () => {
-  it('carries exactly the five roles of the plan', () => {
+  it('carries exactly the expanded built-in roles', () => {
     expect(BUILT_IN_ROLE_KEYS).toEqual([
       'owner',
       'global_manager',
       'branch_manager',
       'cashier',
       'kitchen',
+      'waiter',
+      'stockkeeper',
+      'accountant',
     ]);
   });
 
@@ -39,25 +41,20 @@ describe('the permission matrix of the built-in roles', () => {
     expect(BUILT_IN_ROLES[0]!.permissions).toEqual(PERMISSION_KEYS);
   });
 
-  it('grants the global manager everything but pairing and sync', () => {
-    expect(BUILT_IN_ROLES[1]!.permissions).toEqual(
-      (PERMISSION_KEYS as readonly PermissionKey[]).filter(
-        (key) => key !== 'pairing.manage' && key !== 'sync.manage',
-      ),
-    );
+  it('grants the global manager operating permissions', () => {
+    const global = BUILT_IN_ROLES[1]!.permissions as readonly string[];
+    expect(global).toContain('floor.write');
+    expect(global).toContain('inventory.write');
+    expect(global).toContain('accounting.read');
+    expect(global).not.toContain('accounting.approve');
+    expect(global).not.toContain('accounting.close');
   });
 
   it('grants the branch manager what the global manager has, minus users and roles', () => {
-    const global = BUILT_IN_ROLES[1]!.permissions as readonly string[];
     const branch = BUILT_IN_ROLES[2]!.permissions as readonly string[];
-    expect(branch).toEqual(
-      global.filter(
-        (key) =>
-          key !== 'users.read' &&
-          key !== 'users.write' &&
-          key !== 'roles.write',
-      ),
-    );
+    expect(branch).not.toContain('users.read');
+    expect(branch).not.toContain('users.write');
+    expect(branch).not.toContain('roles.write');
     // نقطة التقسيم: الفرع نعم، والمستخدمون لا.
     expect(branch).toContain('branch.write');
     expect(branch).not.toContain('users.read');

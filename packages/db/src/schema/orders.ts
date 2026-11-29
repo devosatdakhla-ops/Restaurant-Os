@@ -135,6 +135,7 @@ export const orders = pgTable(
       enum: ['dine_in', 'takeaway', 'delivery'],
     }).notNull(),
     tableNumber: text('table_number'),
+    tableId: uuid('table_id'),
     /** The delivery customer, taken at sale time and printed on the receipt. */
     deliveryName: text('delivery_name'),
     deliveryPhone: text('delivery_phone'),

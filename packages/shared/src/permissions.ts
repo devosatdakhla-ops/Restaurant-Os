@@ -41,9 +41,34 @@ export const PERMISSION_KEYS = [
   // التقارير
   'reports.read',
   'audit.read',
-  // الربط والمزامنة
-  'pairing.manage',
-  'sync.manage',
+  // الصالة والنادل
+  'floor.read',
+  'floor.write',
+  'waiter.serve',
+  'customer.view',
+  // المخزون والمشتريات
+  'inventory.read',
+  'inventory.write',
+  'inventory.approve',
+  'purchases.read',
+  'purchases.write',
+  'purchases.approve',
+  // المحاسبة
+  'accounting.read',
+  'accounting.write',
+  'accounting.approve',
+  'accounting.close',
+  // الموارد البشرية والعملاء
+  'employees.read',
+  'employees.write',
+  'attendance.read',
+  'attendance.write',
+  'customers.read',
+  'customers.write',
+  // التوصيل
+  'delivery.read',
+  'delivery.write',
+  'delivery.dispatch',
 ] as const;
 
 export type PermissionKey = (typeof PERMISSION_KEYS)[number];
@@ -55,6 +80,9 @@ export const BUILT_IN_ROLE_KEYS = [
   'branch_manager',
   'cashier',
   'kitchen',
+  'waiter',
+  'stockkeeper',
+  'accountant',
 ] as const;
 
 export type RoleKey = (typeof BUILT_IN_ROLE_KEYS)[number];
@@ -100,6 +128,19 @@ export const BUILT_IN_ROLES = [
       'drawer.open',
       'reports.read',
       'audit.read',
+      'floor.read',
+      'floor.write',
+      'customer.view',
+      'inventory.read',
+      'inventory.write',
+      'purchases.read',
+      'purchases.write',
+      'accounting.read',
+      'employees.read',
+      'attendance.read',
+      'customers.read',
+      'delivery.read',
+      'delivery.write',
     ],
   },
   {
@@ -145,6 +186,39 @@ export const BUILT_IN_ROLES = [
       'availability.write',
       'kds.read',
       'kds.write',
+    ],
+  },
+  {
+    key: 'waiter',
+    permissions: [
+      'catalog.read',
+      'orders.create',
+      'orders.read',
+      'floor.read',
+      'floor.write',
+      'waiter.serve',
+      'customer.view',
+    ],
+  },
+  {
+    key: 'stockkeeper',
+    permissions: [
+      'inventory.read',
+      'inventory.write',
+      'purchases.read',
+      'purchases.write',
+    ],
+  },
+  {
+    key: 'accountant',
+    permissions: [
+      'reports.read',
+      'audit.read',
+      'inventory.read',
+      'purchases.read',
+      'purchases.approve',
+      'accounting.read',
+      'accounting.write',
     ],
   },
 ] as const satisfies readonly BuiltInRole[];

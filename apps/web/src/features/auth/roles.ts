@@ -26,6 +26,8 @@ export const KDS_ROLE_KEYS: readonly RoleKey[] = [
   'kitchen',
 ];
 
+export const WAITER_ROLE_KEYS: readonly RoleKey[] = ['waiter', 'owner'];
+
 export function hasAnyRole(
   user: CurrentUser,
   allowed: readonly RoleKey[],
@@ -40,6 +42,9 @@ export function landingPathFor(user: CurrentUser): string {
   }
   if (hasAnyRole(user, KDS_ROLE_KEYS)) {
     return '/board';
+  }
+  if (hasAnyRole(user, WAITER_ROLE_KEYS)) {
+    return '/waiter';
   }
   return '/pos';
 }

@@ -51,7 +51,7 @@ describe('the first-run setup', () => {
     expect(response.body.error.code).toBe('setup.required');
   });
 
-  it('creates the tenant, the branch, the five roles and the owner in one run', async () => {
+  it('creates the tenant, the branch, the built-in roles and the owner in one run', async () => {
     const response = await api(app).post(SETUP_URL).send(BODY).expect(201);
 
     expect(response.body).toEqual({
@@ -66,11 +66,14 @@ describe('the first-run setup', () => {
       .from(roles)
       .where(eq(roles.isSystem, true));
     expect(rows.map((row) => row.key).sort()).toEqual([
+      'accountant',
       'branch_manager',
       'cashier',
       'global_manager',
       'kitchen',
       'owner',
+      'stockkeeper',
+      'waiter',
     ]);
   });
 
@@ -92,7 +95,7 @@ describe('the first-run setup', () => {
       .select({ id: roles.id })
       .from(roles)
       .where(eq(roles.isSystem, true));
-    expect(rows).toHaveLength(5);
+    expect(rows).toHaveLength(8);
   });
 
   it('lets the owner the setup created sign in by password', async () => {

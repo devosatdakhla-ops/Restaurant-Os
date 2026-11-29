@@ -12,6 +12,7 @@ export {
   stations,
   taxRates,
 } from './catalog.js';
+export { floorTables, floorZones, tableSessions } from './floor.js';
 export {
   devices,
   rolePermissions,

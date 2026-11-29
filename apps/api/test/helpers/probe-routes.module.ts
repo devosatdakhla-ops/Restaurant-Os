@@ -52,7 +52,7 @@ export class ProbeController {
   }
 
   // A permission only the owner holds.
-  @Can(PermissionPolicy, 'sync.manage')
+  @Can(PermissionPolicy, 'waiter.serve')
   @Get('sync-manage')
   syncManage(): { ok: true } {
     return { ok: true };

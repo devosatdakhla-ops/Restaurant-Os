@@ -108,11 +108,14 @@ describe.each(targets)('$label', ({ config }) => {
       .from(roles)
       .where(eq(roles.tenantId, tenantId));
     expect(roleRows.map((row) => row.key).sort()).toEqual([
+      'accountant',
       'branch_manager',
       'cashier',
       'global_manager',
       'kitchen',
       'owner',
+      'stockkeeper',
+      'waiter',
     ]);
   });
 

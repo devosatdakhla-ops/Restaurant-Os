@@ -116,11 +116,73 @@ export class PermissionPolicy {
     return holds(user, 'audit.read');
   }
 
-  'pairing.manage'(user: AuthUser | null): boolean {
-    return holds(user, 'pairing.manage');
+  'floor.read'(user: AuthUser | null): boolean {
+    return holds(user, 'floor.read');
   }
-
-  'sync.manage'(user: AuthUser | null): boolean {
-    return holds(user, 'sync.manage');
+  'floor.write'(user: AuthUser | null): boolean {
+    return holds(user, 'floor.write');
+  }
+  'waiter.serve'(user: AuthUser | null): boolean {
+    return holds(user, 'waiter.serve');
+  }
+  'customer.view'(user: AuthUser | null): boolean {
+    return holds(user, 'customer.view');
+  }
+  'inventory.read'(user: AuthUser | null): boolean {
+    return holds(user, 'inventory.read');
+  }
+  'inventory.write'(user: AuthUser | null): boolean {
+    return holds(user, 'inventory.write');
+  }
+  'inventory.approve'(user: AuthUser | null): boolean {
+    return holds(user, 'inventory.approve');
+  }
+  'purchases.read'(user: AuthUser | null): boolean {
+    return holds(user, 'purchases.read');
+  }
+  'purchases.write'(user: AuthUser | null): boolean {
+    return holds(user, 'purchases.write');
+  }
+  'purchases.approve'(user: AuthUser | null): boolean {
+    return holds(user, 'purchases.approve');
+  }
+  'accounting.read'(user: AuthUser | null): boolean {
+    return holds(user, 'accounting.read');
+  }
+  'accounting.write'(user: AuthUser | null): boolean {
+    return holds(user, 'accounting.write');
+  }
+  'accounting.approve'(user: AuthUser | null): boolean {
+    return holds(user, 'accounting.approve');
+  }
+  'accounting.close'(user: AuthUser | null): boolean {
+    return holds(user, 'accounting.close');
+  }
+  'employees.read'(user: AuthUser | null): boolean {
+    return holds(user, 'employees.read');
+  }
+  'employees.write'(user: AuthUser | null): boolean {
+    return holds(user, 'employees.write');
+  }
+  'attendance.read'(user: AuthUser | null): boolean {
+    return holds(user, 'attendance.read');
+  }
+  'attendance.write'(user: AuthUser | null): boolean {
+    return holds(user, 'attendance.write');
+  }
+  'customers.read'(user: AuthUser | null): boolean {
+    return holds(user, 'customers.read');
+  }
+  'customers.write'(user: AuthUser | null): boolean {
+    return holds(user, 'customers.write');
+  }
+  'delivery.read'(user: AuthUser | null): boolean {
+    return holds(user, 'delivery.read');
+  }
+  'delivery.write'(user: AuthUser | null): boolean {
+    return holds(user, 'delivery.write');
+  }
+  'delivery.dispatch'(user: AuthUser | null): boolean {
+    return holds(user, 'delivery.dispatch');
   }
 }

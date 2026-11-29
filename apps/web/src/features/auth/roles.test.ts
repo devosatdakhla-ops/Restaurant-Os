@@ -29,6 +29,10 @@ describe('landingPathFor', () => {
     expect(landingPathFor(userWith(['cashier']))).toBe('/pos');
   });
 
+  it('opens the waiter surface for the waiter', () => {
+    expect(landingPathFor(userWith(['waiter']))).toBe('/waiter');
+  });
+
   it('lets the manager who also cooks go to the dashboard, not the board', () => {
     expect(landingPathFor(userWith(['branch_manager', 'kitchen']))).toBe(
       '/admin',

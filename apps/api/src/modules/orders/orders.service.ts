@@ -173,6 +173,7 @@ export class OrdersService {
           status: 'parked',
           orderType: input.cart.orderType,
           tableNumber: input.cart.tableNumber ?? null,
+          tableId: input.cart.tableId ?? null,
           deliveryName: input.cart.delivery?.name ?? null,
           deliveryPhone: input.cart.delivery?.phone ?? null,
           deliveryAddress: input.cart.delivery?.address ?? null,

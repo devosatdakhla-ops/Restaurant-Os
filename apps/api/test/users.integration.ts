@@ -1,5 +1,6 @@
 import type { INestApplication } from '@nestjs/common';
 import { auditLogs, type Db } from '@ros/db';
+import { BUILT_IN_ROLE_KEYS } from '@ros/shared/permissions';
 import { asc, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
@@ -87,8 +88,8 @@ describe('the users API', () => {
       .set('Cookie', ownerCookie)
       .expect(200);
 
-    // The fixtures seeded five users; every one answers with role keys only.
-    expect(response.body.length).toBe(5);
+    // The fixtures seed one user for every built-in role.
+    expect(response.body.length).toBe(BUILT_IN_ROLE_KEYS.length);
     const owner = response.body.find(
       (row: { email: string | null }) => row.email === OWNER_EMAIL,
     );
@@ -107,7 +108,7 @@ describe('the users API', () => {
       .set('Cookie', ownerCookie)
       .expect(200);
 
-    expect(response.body.length).toBe(5);
+    expect(response.body.length).toBe(BUILT_IN_ROLE_KEYS.length);
     const cashier = response.body.find(
       (role: { key: string }) => role.key === 'cashier',
     );

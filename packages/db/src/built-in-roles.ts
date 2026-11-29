@@ -68,6 +68,9 @@ export async function ensureBuiltInRoles(
     branch_manager: requireId(ids, 'branch_manager'),
     cashier: requireId(ids, 'cashier'),
     kitchen: requireId(ids, 'kitchen'),
+    waiter: requireId(ids, 'waiter'),
+    stockkeeper: requireId(ids, 'stockkeeper'),
+    accountant: requireId(ids, 'accountant'),
   };
 }
 

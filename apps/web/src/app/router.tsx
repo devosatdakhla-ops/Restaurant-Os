@@ -4,6 +4,7 @@ import {
   KDS_ROLE_KEYS,
   landingPathFor,
   MANAGEMENT_ROLE_KEYS,
+  WAITER_ROLE_KEYS,
 } from '../features/auth/roles.js';
 import { AuditPage } from '../surfaces/admin/audit/audit-page.js';
 import { CatalogPage } from '../surfaces/admin/catalog/catalog-page.js';
@@ -18,6 +19,7 @@ import { Board } from '../surfaces/board/board.js';
 import { Kds } from '../surfaces/kds/kds.js';
 import { Login } from '../surfaces/login/login.js';
 import { Pos } from '../surfaces/pos/pos.js';
+import { Waiter } from '../surfaces/waiter/waiter.js';
 import { RequireRoles } from './require-roles.js';
 import { RequireSession } from './require-session.js';
 
@@ -40,6 +42,18 @@ export function createRoutes(): RouteObject[] {
     {
       path: '/pos',
       element: <RequireSession>{(user) => <Pos user={user} />}</RequireSession>,
+    },
+    {
+      path: '/waiter',
+      element: (
+        <RequireSession>
+          {(user) => (
+            <RequireRoles user={user} allowed={WAITER_ROLE_KEYS}>
+              <Waiter />
+            </RequireRoles>
+          )}
+        </RequireSession>
+      ),
     },
     {
       path: '/admin',

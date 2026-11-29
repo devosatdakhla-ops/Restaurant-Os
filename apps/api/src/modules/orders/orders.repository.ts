@@ -61,6 +61,7 @@ export interface OrderRow {
   status: (typeof orders.$inferSelect)['status'];
   orderType: (typeof orders.$inferSelect)['orderType'];
   tableNumber: string | null;
+  tableId: string | null;
   deliveryName: string | null;
   deliveryPhone: string | null;
   deliveryAddress: string | null;
@@ -130,6 +131,7 @@ const orderColumns = {
   status: orders.status,
   orderType: orders.orderType,
   tableNumber: orders.tableNumber,
+  tableId: orders.tableId,
   deliveryName: orders.deliveryName,
   deliveryPhone: orders.deliveryPhone,
   deliveryAddress: orders.deliveryAddress,

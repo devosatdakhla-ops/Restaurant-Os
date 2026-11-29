@@ -120,6 +120,69 @@
       "when": 1795900000000,
       "tag": "0016_remove_sync_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795901000000,
+      "tag": "0017_floor_zones",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795902000000,
+      "tag": "0018_floor_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795903000000,
+      "tag": "0019_floor_table_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795904000000,
+      "tag": "0020_floor_table_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795905000000,
+      "tag": "0021_floor_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1795906000000,
+      "tag": "0022_floor_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1795907000000,
+      "tag": "0023_floor_table_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1795908000000,
+      "tag": "0024_table_session_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1795909000000,
+      "tag": "0025_order_table_index",
+      "breakpoints": true
     }
   ]
 }
