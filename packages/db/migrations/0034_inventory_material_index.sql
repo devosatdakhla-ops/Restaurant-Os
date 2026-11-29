@@ -1,0 +1,1 @@
+CREATE INDEX inventory_materials_branch_idx ON inventory_materials(branch_id);

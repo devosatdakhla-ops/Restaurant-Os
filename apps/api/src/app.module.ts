@@ -9,6 +9,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { CatalogModule } from './modules/catalog/catalog.module.js';
 import { FloorModule } from './modules/floor/floor.module.js';
 import { HealthModule } from './modules/health/health.module.js';
+import { InventoryModule } from './modules/inventory/inventory.module.js';
 import { KdsModule } from './modules/kds/kds.module.js';
 import { OrdersModule } from './modules/orders/orders.module.js';
 import { PrintingModule } from './modules/printing/printing.module.js';
@@ -53,6 +54,7 @@ export function createAppModule(): Type<unknown> {
     // `kds.read`, and they read through the orders service.
     KdsModule,
     FloorModule,
+    InventoryModule,
     // The shifts of M3-2: their routes carry `shifts.open`, `shifts.close`,
     // `shifts.force_close` and `reports.read`, and the orders module reads
     // the selling shift through their service.

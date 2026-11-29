@@ -183,6 +183,83 @@
       "when": 1795909000000,
       "tag": "0025_order_table_index",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795910000000,
+      "tag": "0026_inventory_units",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1795911000000,
+      "tag": "0027_inventory_materials",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1795912000000,
+      "tag": "0028_inventory_balances",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1795913000000,
+      "tag": "0029_inventory_movements",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1795914000000,
+      "tag": "0030_inventory_recipes",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1795915000000,
+      "tag": "0031_inventory_suppliers",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1795916000000,
+      "tag": "0032_inventory_purchase_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1795917000000,
+      "tag": "0033_inventory_purchase_lines",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1795918000000,
+      "tag": "0034_inventory_material_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1795919000000,
+      "tag": "0035_inventory_movement_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1795920000000,
+      "tag": "0036_inventory_recipe_index",
+      "breakpoints": true
     }
   ]
 }

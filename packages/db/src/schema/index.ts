@@ -22,6 +22,16 @@ export {
   users,
 } from './identity.js';
 export {
+  inventoryBalances,
+  inventoryMaterials,
+  inventoryMovements,
+  inventoryPurchaseLines,
+  inventoryPurchaseOrders,
+  inventoryRecipes,
+  inventorySuppliers,
+  inventoryUnits,
+} from './inventory.js';
+export {
   type OrderDiscountJson,
   type OrderLineComboChoiceJson,
   type OrderLineOptionJson,
