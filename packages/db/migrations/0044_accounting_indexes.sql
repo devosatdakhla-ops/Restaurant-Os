@@ -1,0 +1,1 @@
+CREATE INDEX accounting_lines_account_idx ON accounting_journal_lines(account_id);

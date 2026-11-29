@@ -1,3 +1,9 @@
+export {
+  accountingAccounts,
+  accountingJournalLines,
+  accountingJournals,
+  accountingPeriods,
+} from './accounting.js';
 export { appMeta } from './app-meta.js';
 export { auditLogs } from './audit.js';
 export {
@@ -43,6 +49,7 @@ export {
   refunds,
   sequences,
 } from './orders.js';
+export { attendanceRecords, customers, deliveries } from './people.js';
 export { type PrintJobPayloadJson, printJobs } from './printing.js';
 export {
   branchSettings,

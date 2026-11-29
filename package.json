@@ -22,6 +22,8 @@
     "dist:desktop:arm64": "npm run dist:arm64 --workspace apps/desktop",
     "db:generate": "npm run db:generate --workspace @ros/db --",
     "db:migrate": "npm run db:migrate --workspace @ros/db",
+    "backup:pg": "node tools/backup/pg-backup.mjs",
+    "restore:pg": "node tools/backup/pg-restore.mjs",
     "seed": "npm run seed --workspace apps/api",
     "typecheck": "tsc --noEmit -p tsconfig.root.json && npm run typecheck --workspaces --if-present",
     "lint": "eslint .",

@@ -5,6 +5,7 @@ import { AppConfig } from './config/app-config.js';
 import { ConfigModule } from './config/config.module.js';
 import { pinoHttpOptions } from './config/logging.js';
 import { DbModule } from './db/db.module.js';
+import { AccountingModule } from './modules/accounting/accounting.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { CatalogModule } from './modules/catalog/catalog.module.js';
 import { FloorModule } from './modules/floor/floor.module.js';
@@ -12,6 +13,7 @@ import { HealthModule } from './modules/health/health.module.js';
 import { InventoryModule } from './modules/inventory/inventory.module.js';
 import { KdsModule } from './modules/kds/kds.module.js';
 import { OrdersModule } from './modules/orders/orders.module.js';
+import { PeopleModule } from './modules/people/people.module.js';
 import { PrintingModule } from './modules/printing/printing.module.js';
 import { RbacModule } from './modules/rbac/rbac.module.js';
 import { RealtimeGateway } from './modules/realtime/realtime.gateway.js';
@@ -55,6 +57,8 @@ export function createAppModule(): Type<unknown> {
     KdsModule,
     FloorModule,
     InventoryModule,
+    AccountingModule,
+    PeopleModule,
     // The shifts of M3-2: their routes carry `shifts.open`, `shifts.close`,
     // `shifts.force_close` and `reports.read`, and the orders module reads
     // the selling shift through their service.

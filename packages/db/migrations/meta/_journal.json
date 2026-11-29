@@ -260,6 +260,62 @@
       "when": 1795920000000,
       "tag": "0036_inventory_recipe_index",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1795921000000,
+      "tag": "0037_accounting_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1795922000000,
+      "tag": "0038_accounting_periods",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1795923000000,
+      "tag": "0039_accounting_journals",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1795924000000,
+      "tag": "0040_accounting_journal_lines",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1795925000000,
+      "tag": "0041_customers",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1795926000000,
+      "tag": "0042_attendance",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1795927000000,
+      "tag": "0043_deliveries",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1795928000000,
+      "tag": "0044_accounting_indexes",
+      "breakpoints": true
     }
   ]
 }
